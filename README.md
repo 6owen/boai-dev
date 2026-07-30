@@ -1,5 +1,5 @@
 <!--
-[INPUT]: 仓库目录结构、插件元数据、外部依赖关系、设计系统约定与 AI 协作治理规则。
+[INPUT]: 仓库目录结构、插件元数据、外部依赖关系、设计系统约定、模块化品味自检与 AI 协作治理规则。
 [OUTPUT]: 仓库总览、强制同步协议、安装方式、插件结构与文档约束。
 [POS]: 位于仓库根目录，作为系统主控文档与全局法典。
 
@@ -61,7 +61,7 @@
 
 - `kata-code`：代码工程、工具链、目录结构、前后端实现偏好，以及 Vite React 单应用 starter 基线。
 - `kata-design`：设计流程编排，推荐与外部 `impeccable` plugin 搭配使用。
-- `kata-governance`：把 AI 治理规则安装到新仓库里的 bootstrap plugin。
+- `kata-governance`：把包含模块化品味自检的 AI 治理规则安装到新仓库里的 bootstrap plugin。
 - `kata-test`：测试能力预留骨架，后续补充 skill。
 
 仓库不内置所有配置包。已有独立维护的配置仓库继续作为外部依赖使用，例如 [6owen/eslint-config](https://github.com/6owen/eslint-config) 与 [6owen/prettier-config](https://github.com/6owen/prettier-config)。第三方 skill 则通过 `vendor/ + .gitmodules + meta.ts` 接入，例如 `vendor/impeccable` 与 `vendor/vercel-agent-skills`。
@@ -161,7 +161,7 @@ pnpm bump:local
 
 ### `kata-governance`
 
-- `repo-governance-bootstrap`：向目标仓库写入 `AGENTS.md`、`CLAUDE.md`、`ai-docs/`、根 README 治理段、目录 `.folder.md` 与文件 Header 基线。
+- `repo-governance-bootstrap`：向目标仓库写入包含模块化品味自检的 `AGENTS.md`，并补齐 `CLAUDE.md`、`ai-docs/`、根 README 治理段、目录 `.folder.md` 与文件 Header 基线。
 
 ### `kata-test`
 
