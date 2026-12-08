@@ -156,6 +156,7 @@ pnpm release:local
 
 - `impeccable-integration`：作为 `boai-dev` 的设计流程入口，推荐把视觉设计、polish、critique、audit 交给外部 `impeccable`，本仓库只维护集成约束。
 - `website-to-design-md`：使用浏览器自动化深读实时网站，输出可复用的 `DESIGN.md` 与配套 HTML 预览。
+- [landing-page](plugins/boai-design/skills/landing-page/SKILL.md) 根据产品内容和主行动开发落地页，优先复用 6owen-ui，按需接入 React Bits。
 
 ### `boai-governance`
 

@@ -32,6 +32,7 @@ npx plugins add pbakaus/impeccable
 
 - `impeccable-integration`
 - `website-to-design-md`
+- [landing-page](skills/landing-page/SKILL.md) 开发或改版前端落地页，按需选用 6owen-ui 的整页模板、局部组件与 React Bits 动效。
 
 ## Update Notes
 
