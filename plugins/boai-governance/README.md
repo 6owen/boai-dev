@@ -16,7 +16,7 @@
 
 ## Rules
 
-通用规则源码位于 `rules/`：
+通用规则随 `skills/repo-governance-bootstrap/rules/` 安装。插件的 `rules/` 链接指向同一份源码。
 
 - `general.md`：跨项目通用的 AI 工作规则，含范式复用、品味自检与模块化品味自检
 - `frontend.md`：前端样式与 token 复用相关规则

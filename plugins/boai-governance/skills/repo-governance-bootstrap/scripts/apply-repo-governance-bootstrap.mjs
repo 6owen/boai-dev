@@ -50,7 +50,7 @@ const RULE_FILE_ORDER = [
 ]
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
-const RULES_DIR = path.resolve(SCRIPT_DIR, '../../../rules')
+const RULES_DIR = path.resolve(SCRIPT_DIR, '../rules')
 
 /* ==========================================================================
  * Fs Helpers
@@ -121,7 +121,7 @@ function buildAgentsMd(ruleSections) {
 
 本文件是仓库内 AI 代理工作的唯一权威规约。Claude 或其他代理兼容入口应指向我，而不是维护另一套平行规则。
 
-以下规则由共享规则源码编译而来；如果要长期修改行为规则，优先回到 \`boai-governance/rules/\` 修改源文件，再重新安装到新项目。
+以下规则由共享规则源码编译而来；如果要长期修改行为规则，优先回到 \`repo-governance-bootstrap/rules/\` 修改源文件，再重新安装到新项目。
 
 ${ruleSections}
 `

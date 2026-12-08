@@ -19,8 +19,8 @@ Install boai-dev's repository governance protocol into the current repository.
 
 ## Workflow
 
-1. Run `node scripts/apply-repo-governance-bootstrap.mjs` in the target repository root.
-2. The script reads shared rule sources from `plugins/boai-governance/rules/`.
+1. With the target repository as the working directory, run Node on the installed skill’s `scripts/apply-repo-governance-bootstrap.mjs` using its absolute path.
+2. The script reads shared rule sources from the skill’s bundled `rules/` directory.
 3. The script compiles those rule files into the target repository's `AGENTS.md`.
 4. The script ensures `CLAUDE.md` and `ai-docs/.folder.md`.
 5. The script updates root `README.md` with governance sections when they are missing.

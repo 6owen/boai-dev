@@ -1,11 +1,11 @@
 <!--
 [INPUT]: 仓库三层文档结构、文档同步协议、回环工作流、违规分级、文件 Header 协议与文档输出路径规则。
 [OUTPUT]: 可被 governance bootstrap 复用的仓库治理规则源码片段。
-[POS]: 位于 /plugins/boai-governance/rules，作为仓库文档与结构同步规则集。
+[POS]: 位于 /plugins/boai-governance/skills/repo-governance-bootstrap/rules，作为仓库文档与结构同步规则集。
 
 [PROTOCOL]:
 1. 一旦规则内容、适用边界或排序变化，必须同步更新此 Header。
-2. 更新后必须上浮检查 `/plugins/boai-governance/rules/.folder.md`、plugin README 与 bootstrap 脚本说明是否依然准确。
+2. 更新后必须上浮检查 `/plugins/boai-governance/skills/repo-governance-bootstrap/rules/.folder.md`、plugin README 与 bootstrap 脚本说明是否依然准确。
 -->
 
 # Repository Documentation Rules

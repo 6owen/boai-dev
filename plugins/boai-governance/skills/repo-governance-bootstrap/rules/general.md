@@ -1,11 +1,11 @@
 <!--
 [INPUT]: 跨项目通用的 AI 开发行为约束、推理偏好、范式复用清单、品味自检、模块化品味自检与失败披露要求。
 [OUTPUT]: 可被 governance bootstrap 复用的通用规则源码片段。
-[POS]: 位于 /plugins/boai-governance/rules，作为跨项目通用 AI 工作规则集。
+[POS]: 位于 /plugins/boai-governance/skills/repo-governance-bootstrap/rules，作为跨项目通用 AI 工作规则集。
 
 [PROTOCOL]:
 1. 一旦规则内容、适用边界或排序变化，必须同步更新此 Header。
-2. 更新后必须上浮检查 `/plugins/boai-governance/rules/.folder.md`、plugin README 与 bootstrap 脚本说明是否依然准确。
+2. 更新后必须上浮检查 `/plugins/boai-governance/skills/repo-governance-bootstrap/rules/.folder.md`、plugin README 与 bootstrap 脚本说明是否依然准确。
 -->
 
 # General Rules

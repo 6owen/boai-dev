@@ -12,7 +12,7 @@
 
 Install boai-dev's repository governance protocol into a target repository.
 
-This skill reads governance rule sources from `plugins/boai-governance/rules/` and compiles them into the target repository's `AGENTS.md`.
+This skill reads governance rule sources from the skill’s bundled `rules/` directory and compiles them into the target repository's `AGENTS.md`.
 
 The bootstrap writes:
 
