@@ -10,4 +10,4 @@
 
 # Browser Extension Placeholder
 
-This directory is reserved for Kata's future browser extension.
+This directory is reserved for boai-dev's future browser extension.

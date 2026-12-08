@@ -32,14 +32,14 @@ export interface ExternalPackageMeta {
 export const vendors: Record<string, VendorSkillMeta> = {
   impeccable: {
     source: 'https://github.com/pbakaus/impeccable',
-    plugin: 'kata-design',
+    plugin: 'boai-design',
     skills: {
       impeccable: 'impeccable',
     },
   },
   'vercel-agent-skills': {
     source: 'https://github.com/vercel-labs/agent-skills',
-    plugin: 'kata-code',
+    plugin: 'boai-code',
     skills: {
       'vercel-react-best-practices': 'react-best-practices',
     },
@@ -74,12 +74,12 @@ export const externalPackages: Record<string, ExternalPackageMeta> = {
   'eslint-config': {
     source: 'https://github.com/6owen/eslint-config.git',
     packages: ['@arvinn/eslint-config'],
-    usedBy: ['kata-code/project-toolchain'],
+    usedBy: ['boai-code/project-toolchain'],
   },
   'prettier-config': {
     source: 'https://github.com/6owen/prettier-config.git',
     packages: ['@arvinn/prettier-config'],
-    usedBy: ['kata-code/project-toolchain'],
+    usedBy: ['boai-code/project-toolchain'],
   },
 }
 
@@ -88,8 +88,8 @@ export const externalPackages: Record<string, ExternalPackageMeta> = {
  * ========================================================================== */
 
 export const manualPlugins = [
-  'kata-code',
-  'kata-design',
-  'kata-governance',
-  'kata-test',
+  'boai-code',
+  'boai-design',
+  'boai-governance',
+  'boai-test',
 ]

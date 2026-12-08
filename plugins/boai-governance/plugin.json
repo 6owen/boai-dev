@@ -1,0 +1,20 @@
+{
+  "name": "boai-governance",
+  "description": "Repository governance and AI collaboration bootstrap skills for installing AGENTS.md, folder docs, file headers, and documentation sync rules into new repositories.",
+  "version": "0.1.9",
+  "author": {
+    "name": "6owen"
+  },
+  "homepage": "https://github.com/6owen/boai-dev",
+  "repository": "https://github.com/6owen/boai-dev",
+  "license": "MIT",
+  "keywords": [
+    "boai-dev",
+    "skills",
+    "governance",
+    "agents",
+    "documentation",
+    "architecture",
+    "bootstrap"
+  ]
+}

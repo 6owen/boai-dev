@@ -8,7 +8,7 @@
 2. 新增 plugin、skill、目录或文档输出规则时，必须同步检查 /AGENTS.md、/CLAUDE.md 与受影响目录说明。
 -->
 
-# Kata
+# boai-dev
 
 一个面向 AI 辅助开发的插件仓库，按工作流拆成独立 plugin，并强制要求目录文档与文件头注释同步演进。
 
@@ -47,7 +47,7 @@
 - `ai-docs/`：附属文档输出目录；承接计划、总结、修复记录等新增 Markdown。
 - `apps/`：宿主应用目录；放浏览器扩展与 Web 应用等示例或承载应用。
 - `interaction/`：交互资产预留目录；当前为空但受统一治理协议管理。
-- `plugins/`：一方 plugin 集合目录；承载 `kata-*` 插件实现与骨架。
+- `plugins/`：一方 plugin 集合目录；承载 `boai-*` 插件实现与骨架。
 - `vendor/`：三方来源目录；通过 submodule 或引用方式接入上游资产，默认保持“只登记引用、未初始化工作树”的引用态。
 
 ## 文档输出路径
@@ -59,10 +59,10 @@
 
 ## 仓库定位
 
-- `kata-code`：代码工程、工具链、目录结构、前后端实现偏好，以及 Vite React 单应用 starter 基线。
-- `kata-design`：设计流程编排，推荐与外部 `impeccable` plugin 搭配使用。
-- `kata-governance`：把包含模块化品味自检的 AI 治理规则安装到新仓库里的 bootstrap plugin。
-- `kata-test`：测试能力预留骨架，后续补充 skill。
+- `boai-code`：代码工程、工具链、目录结构、前后端实现偏好，以及 Vite React 单应用 starter 基线。
+- `boai-design`：设计流程编排，推荐与外部 `impeccable` plugin 搭配使用。
+- `boai-governance`：把包含模块化品味自检的 AI 治理规则安装到新仓库里的 bootstrap plugin。
+- `boai-test`：测试能力预留骨架，后续补充 skill。
 
 仓库不内置所有配置包。已有独立维护的配置仓库继续作为外部依赖使用，例如 [6owen/eslint-config](https://github.com/6owen/eslint-config) 与 [6owen/prettier-config](https://github.com/6owen/prettier-config)。第三方 skill 则通过 `vendor/ + .gitmodules + meta.ts` 接入，例如 `vendor/impeccable` 与 `vendor/vercel-agent-skills`。
 
@@ -75,25 +75,25 @@
 安装整个插件仓库：
 
 ```bash
-npx plugins add 6owen/kata
+npx plugins add 6owen/boai-dev
 ```
 
-安装单个 plugin：
+在仓库根目录安装单个 plugin：
 
 ```bash
-npx plugins add /Users/wangwenbo/Desktop/demo/dev-bootstrap/plugins/kata-code
+npx plugins add ./plugins/boai-code
 ```
 
 安装单个 skill：
 
 ```bash
-npx skills add /Users/wangwenbo/Desktop/demo/dev-bootstrap/plugins/kata-code/skills/project-toolchain
+npx skills add ./plugins/boai-code/skills/project-toolchain
 ```
 
 推荐的设计组合安装：
 
 ```bash
-npx plugins add /Users/wangwenbo/Desktop/demo/dev-bootstrap/plugins/kata-design
+npx plugins add ./plugins/boai-design
 npx plugins add pbakaus/impeccable
 ```
 
@@ -101,15 +101,15 @@ npx plugins add pbakaus/impeccable
 
 `skills` 与 `plugins` 是两套不同的安装体系，不要混用它们的命令来判断状态。
 
-- `npx skills list` 只列出通过 `npx skills add ...` 安装的独立 skills，不会列出 `kata-design` 这类 plugin 名称。
+- `npx skills list` 只列出通过 `npx skills add ...` 安装的独立 skills，不会列出 `boai-design` 这类 plugin 名称。
 - `npx skills update` 只更新通过 `skills` CLI 安装的 skill 源，不负责更新通过 `npx plugins add ...` 安装的 plugin。
-- `kata-design` 应通过 `npx plugins discover <repo-or-path>` 或目标 agent 的 plugin 缓存元数据来确认是否被识别。
+- `boai-design` 应通过 `npx plugins discover <repo-or-path>` 或目标 agent 的 plugin 缓存元数据来确认是否被识别。
 
 对 plugin 安装而言，实际更新通常由 source snapshot 或 git commit 驱动，而不是只看 `plugin.json` 的 `version` 字段。
 
-- 如果你是从 `6owen/kata` 这类 GitHub repo 安装，只有当远端仓库出现新的 commit，重新执行 `npx plugins add 6owen/kata` 才会拉到新快照。
+- 如果你是从 `6owen/boai-dev` 这类 GitHub repo 安装，只有当远端仓库出现新的 commit，重新执行 `npx plugins add 6owen/boai-dev` 才会拉到新快照。
 - 如果你只是修改了本地工作区文件或只 bump 了 `plugin.json.version`，但没有形成新的安装 source，`skills update` 不会感知到这些变更。
-- 本地开发调试时，优先直接安装本地 plugin 路径，例如 `npx plugins add /absolute/path/to/plugins/kata-design`，这样更容易验证当前工作区内容。
+- 本地开发调试时，优先直接安装本地 plugin 路径，例如 `npx plugins add ./plugins/boai-design`，这样更容易验证当前工作区内容。
 
 排查顺序建议固定为：
 
@@ -118,35 +118,31 @@ npx plugins add pbakaus/impeccable
 3. 如果安装来源是远端 repo，先确认变更已经 commit 并 push。
 4. 重新执行 `npx plugins add <repo-or-path>`，不要用 `npx skills update` 代替 plugin 刷新。
 
-rm -rf ~/.claude/plugins/cache/6owen-kata/kata-design
-rm -rf ~/.codex/plugins/cache/6owen-kata/kata-design
-npx plugins add 6owen/kata -y
-
 ## 版本发布
 
 仓库根提供统一版本升级入口：
 
 ```bash
-pnpm bump
+pnpm release
 ```
 
 它会读取根目录的 `bump.config.ts`，同步更新：
 
 - 根 `package.json`
-- `plugins/kata-code/plugin.json`
-- `plugins/kata-design/plugin.json`
-- `plugins/kata-governance/plugin.json`
-- `plugins/kata-test/plugin.json`
+- `plugins/boai-code/plugin.json`
+- `plugins/boai-design/plugin.json`
+- `plugins/boai-governance/plugin.json`
+- `plugins/boai-test/plugin.json`
 
 只在本地更新版本文件、不 commit/tag/push 时：
 
 ```bash
-pnpm bump:local
+pnpm release:local
 ```
 
 ## 当前插件
 
-### `kata-code`
+### `boai-code`
 
 - `project-toolchain`：为 `pnpm` JavaScript/TypeScript 项目接入 `@arvinn/eslint-config`、`@arvinn/prettier-config`、`@arvinn/vscode-settings`、`lint-staged`、`simple-git-hooks`。
 - `pnpm-monorepo`：初始化或迁移为 `pnpm` monorepo，建立 `apps/*`、`packages/*` 与 `apps/web` 默认前端应用目录。
@@ -154,16 +150,16 @@ pnpm bump:local
 - `starter-react`：以 `6owen/starter-react` 为基线初始化新的 TanStack Start + Vite React 单应用，内置一条 init 命令，也可把现有单体前端收敛到同一套 `src/pages + route.tsx/index.tsx + services/stores/setups` 结构，并补充 `shadcn/ui` 设计系统初始化、分批装组件与 router 驱动的 `DesignSystem` 展示页约定；同时引用 vendored `react-best-practices` 作为 React 性能 companion。
 - `tailwind-iconify`：接入 Tailwind CSS v4 + Iconify 图标工作流。
 
-### `kata-design`
+### `boai-design`
 
-- `impeccable-integration`：作为 `kata` 的设计流程入口，推荐把视觉设计、polish、critique、audit 交给外部 `impeccable`，本仓库只维护集成约束。
+- `impeccable-integration`：作为 `boai-dev` 的设计流程入口，推荐把视觉设计、polish、critique、audit 交给外部 `impeccable`，本仓库只维护集成约束。
 - `website-to-design-md`：使用浏览器自动化深读实时网站，输出可复用的 `DESIGN.md` 与配套 HTML 预览。
 
-### `kata-governance`
+### `boai-governance`
 
 - `repo-governance-bootstrap`：向目标仓库写入包含模块化品味自检的 `AGENTS.md`，并补齐 `CLAUDE.md`、`ai-docs/`、根 README 治理段、目录 `.folder.md` 与文件 Header 基线。
 
-### `kata-test`
+### `boai-test`
 
 - 当前仅保留 plugin 骨架。
 - 后续补充单测、集成测试、E2E 相关 skill。
@@ -171,7 +167,7 @@ pnpm bump:local
 ## 仓库结构
 
 ```text
-kata/
+boai-dev/
   ai-docs/
   apps/
     browser-extension/
@@ -181,8 +177,8 @@ kata/
     vercel-agent-skills/
   meta.ts
   plugins/
-    kata-code/
-    kata-design/
-    kata-governance/
-    kata-test/
+    boai-code/
+    boai-design/
+    boai-governance/
+    boai-test/
 ```

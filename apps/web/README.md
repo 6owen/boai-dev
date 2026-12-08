@@ -10,4 +10,4 @@
 
 # Web Placeholder
 
-This directory is reserved for Kata's future web documentation or landing page.
+This directory is reserved for boai-dev's future web documentation or landing page.

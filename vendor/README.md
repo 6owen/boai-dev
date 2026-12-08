@@ -12,10 +12,10 @@
 
 `vendor/` 用来登记第三方 skill 来源，但不默认把上游仓库真实内容 checkout 到本地工作树。
 
-- `vendor/impeccable`：提供给 `kata-design` 使用的外部 companion skill 来源
-- `vendor/vercel-agent-skills`：提供给 `kata-code/starter-react` 使用的 Vercel Labs React companion reference
+- `vendor/impeccable`：提供给 `boai-design` 使用的外部 companion skill 来源
+- `vendor/vercel-agent-skills`：提供给 `boai-code/starter-react` 使用的 Vercel Labs React companion reference
 
-这些 vendored 仓库仍然归上游维护，Kata 只负责它们的接入方式、引用边界和本地工作流约束。
+这些 vendored 仓库仍然归上游维护，boai-dev 只负责它们的接入方式、引用边界和本地工作流约束。
 
 ## 默认状态
 

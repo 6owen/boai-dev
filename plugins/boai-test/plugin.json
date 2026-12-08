@@ -1,0 +1,19 @@
+{
+  "name": "boai-test",
+  "description": "Testing workflow plugin skeleton for boai-dev. Unit, integration, and end-to-end skills will be added later.",
+  "version": "0.1.9",
+  "author": {
+    "name": "6owen"
+  },
+  "homepage": "https://github.com/6owen/boai-dev",
+  "repository": "https://github.com/6owen/boai-dev",
+  "license": "MIT",
+  "keywords": [
+    "boai-dev",
+    "skills",
+    "testing",
+    "unit-test",
+    "integration-test",
+    "e2e"
+  ]
+}

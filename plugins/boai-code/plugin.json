@@ -1,0 +1,27 @@
+{
+  "name": "boai-code",
+  "description": "Code generation and engineering workflow skills for pnpm toolchains, monorepos, React/Vite starter baselines, backend structure, and frontend implementation preferences.",
+  "version": "0.1.9",
+  "author": {
+    "name": "6owen"
+  },
+  "homepage": "https://github.com/6owen/boai-dev",
+  "repository": "https://github.com/6owen/boai-dev",
+  "license": "MIT",
+  "keywords": [
+    "boai-dev",
+    "skills",
+    "code",
+    "pnpm",
+    "react",
+    "vite",
+    "eslint",
+    "prettier",
+    "tailwindcss",
+    "iconify",
+    "zustand",
+    "shadcn",
+    "express",
+    "monorepo"
+  ]
+}
