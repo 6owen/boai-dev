@@ -1,7 +1,8 @@
-# INPUT: Fumadocs Spacious Layout 设计系统的固定侧栏、文档入口、分层组件与设计基础交付要求。
+# OUTPUT: 独立组件、紧凑总览、实际尺度与一致面板样式。
+# INPUT: Spacious Layout 默认组件、视觉概览、分层目录与 UTF-8 原文外链要求。
 # OUTPUT: 客户端中的名称、简介和调用提示。
 # POS: 技能的界面配置，变更时同步 Header 和本目录 .folder.md。
 interface:
   display_name: "项目设计系统目录"
   short_description: "在新项目或已有前端集中管理设计 Token、组件预览、页面布局和图标"
-  default_prompt: "用 $design-system-catalog 为当前项目使用 Fumadocs Spacious Layout 建立或完善系统组件页。侧栏顶部放 DESIGN.md 原文、Agent 文档（llms.txt）两个外链及组件索引入口，下方按开始、设计基础、基础组件、页面组件分组。用全局表并排展示全部 CSS Token 的用法与明暗值，预览实际 shadcn 基础组件及 Header、Footer、项目组合组件，用一页集中展示已用图标，并从仓库 DESIGN.md 渲染独立阅读页。"
+  default_prompt: "用 $design-system-catalog 和 Fumadocs Spacious Layout 默认组件完善项目设计目录：首页展示真实视觉样张，提供仅项目主题 CSS 变量的明暗表，每个 shadcn 组件独立登记，禁止合并 Badge 与 Separator 等不同组件；组合放页面组件。两类总览使用紧凑预览卡片，字体/rounded/shadow 展示实际尺寸档位；预览与源码保留相同原生 Tabs 面板样式，图标使用图形与标识的简洁卡片并支持整卡复制，顶部三个外链均在新标签页打开 DESIGN.md、llms.txt 和完整组件索引原文，同源也使用外链，不建站内规范或索引阅读页。"
