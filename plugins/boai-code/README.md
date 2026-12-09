@@ -22,4 +22,5 @@
 - `pnpm-monorepo`
 - `express-modular`
 - `starter-react`
+- [design-system-catalog](skills/design-system-catalog/SKILL.md) 用 Fumadocs 维护应用设计系统。
 - `tailwind-iconify`
