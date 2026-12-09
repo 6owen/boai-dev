@@ -1,11 +1,11 @@
 ---
 name: design-system-catalog
-description: 用 Fumadocs 为前端项目建立或补建应用内设计系统目录（系统组件页、组件展示页），用全局总表对照 Tailwind/CSS Token 的浅色与深色值，并展示 shadcn/ui 等基础组件与布局，提供项目图标总览和独立的 DESIGN.md 阅读页。适用于新项目初始化、首版上线后接入，以及扩充已有目录和检查目录与源码是否一致。
+description: 用 Fumadocs Spacious Layout 为前端项目建立或补建应用内设计系统目录（系统组件页、组件展示页），用全局总表对照 Tailwind/CSS Token 的浅色与深色值，并展示 shadcn/ui 等基础组件与布局，提供项目图标总览和独立的 DESIGN.md 阅读页。适用于新项目初始化、首版上线后接入，以及扩充已有目录和检查目录与源码是否一致。
 ---
 
 <!--
 [INPUT]: 目标项目的主题、组件、图标、路由和已有规范。
-[OUTPUT]: 使用 Fumadocs UI 默认文档组件的设计系统概览样张、全局 Token 明暗对照表、真实组件预览、图标总览与 DESIGN.md 阅读页。
+[OUTPUT]: 使用 Fumadocs Spacious Layout 与官方默认文档组件的设计系统概览样张、全局 Token 明暗对照表、真实组件预览、图标总览与 DESIGN.md 阅读页。
 [POS]: boai-code 的设计系统目录技能。变更时同步此 Header 和本目录 .folder.md。
 -->
 
@@ -21,7 +21,14 @@ description: 用 Fumadocs 为前端项目建立或补建应用内设计系统目
 
 ## 用 Fumadocs 承载文档
 
-设计系统使用 Fumadocs 的文档布局和样式。根据项目框架选官方 RootProvider 适配器，挂载 DocsLayout、DocsPage、DocsBody 和官方 Tailwind 样式。已有 Fumadocs 文档时扩展原侧栏。已有 Storybook 时，可把现有交互示例嵌入条目。其他技术栈可以把 Fumadocs 文档作为单独前端挂在同一站点的设计系统入口。[Fumadocs 文档](https://fumadocs.dev/docs) · [React Router 接入](https://www.fumadocs.dev/docs/react-router/manual-installation)
+设计系统统一使用 Fumadocs 的 **Spacious Layout**，概览、Token 总表、组件、图标与 DESIGN.md 阅读页共用该布局。保留官方侧栏、内嵌内容面板和默认响应式行为。根据项目框架选官方 RootProvider 适配器，挂载布局、页面组件和官方 Tailwind 样式。已有 Fumadocs 文档时扩展原侧栏，并将设计系统路由接入 Spacious Layout。已有 Storybook 时，可把现有交互示例嵌入条目。其他技术栈可以把 Fumadocs 文档作为单独前端挂在同一站点的设计系统入口。[Fumadocs 文档](https://fumadocs.dev/docs) · [React Router 接入](https://www.fumadocs.dev/docs/react-router/manual-installation)
+
+接入前核对 [Spacious Layout 官方说明](https://www.fumadocs.dev/docs/ui/layouts/spacious) 与项目锁定版本：
+
+- 使用支持 Spacious Layout 的 Base UI 版本（`@fumadocs/base-ui`），按官方指引配置包依赖；现有版本不支持时先处理兼容与升级。
+- `DocsLayout` 从 `fumadocs-ui/layouts/spacious` 导入；`DocsPage`、`DocsBody` 等页面组件从 `fumadocs-ui/layouts/spacious/page` 导入。
+- 在 Tailwind 样式入口中，按官方顺序加载 `tailwindcss`、`fumadocs-ui/css/generated/spacious.css`、`fumadocs-ui/css/neutral.css` 和 `fumadocs-ui/css/preset.css`；已有主题按项目实际配置调整。Spacious 专用样式需要显式引入。
+- 验收桌面内容面板内滚动、侧栏与移动导航；使用服务端组件时遵守布局的客户端边界，跨边界属性须可序列化。
 
 以 [Fumadocs UI 官方概览](https://www.fumadocs.dev/docs/ui) 为文档结构参考。概览组织相关页面入口；详情沿用标题、描述、正文、标题锚点、页内目录和前后页导航。有原始 Markdown 时可接官方复制和打开操作。侧栏按项目内容分组。所有通用文档元素先查当前版本的 `fumadocs-ui` 导出，优先使用默认实现、样式、键盘交互和无障碍行为。代码块、标题、表格、链接、Cards、Tabs、Callout、Steps 和搜索等按内容引入。项目自定义部分负责色板、图标清单和真实组件样例。
 
