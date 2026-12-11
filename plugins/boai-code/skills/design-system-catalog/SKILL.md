@@ -5,6 +5,7 @@ description: 用 Fumadocs Spacious Layout 为前端项目建立或完善设计�
 
 <!--
 [INPUT]: 目标项目的主题、组件、图标、路由和已有规范。
+[OUTPUT]: BOAI 设计站关闭焦点描边与 ring；覆盖目录及 iframe，保留正常阴影和键盘交互。
 [OUTPUT]: 单个 shadcn 组件独立登记、紧凑画廊、实际尺寸样张和对称原生预览面板。
 [OUTPUT]: Spacious 默认组件、主题变量精简表、基础/页面组件可视总览、简洁图标卡片及三个 UTF-8 原文外链。
 [POS]: boai-code 的设计系统目录技能。变更时同步此 Header 和本目录 .folder.md。
@@ -34,6 +35,10 @@ description: 用 Fumadocs Spacious Layout 为前端项目建立或完善设计�
 以 [Fumadocs UI 官方概览](https://www.fumadocs.dev/docs/ui) 为文档结构参考。概览以项目视觉样张为主体，相关页面入口放在样张之后；详情沿用标题、描述、正文、标题锚点、页内目录和前后页导航。有原始 Markdown 时可接官方复制和打开操作。侧栏遵循下面的固定分组与顺序。所有通用文档元素先查当前版本的 `fumadocs-ui` 导出，使用默认实现、样式、键盘交互和无障碍行为。标题、表格、链接、Cards、Tabs、Accordions、Callout、Steps、代码块和搜索等按内容引入。文档组合也复用这些组件，不用项目的 Button/Card/Table 等控件替换默认 MDX 元素，或另写一套预览框、工具栏、折叠区和代码标题栏。项目组件用于展示真实样例；自定义呈现主要用于色板、排版与尺度样张、图标清单等项目内容。上游没有合适组件时再做必要的轻量组合。
 
 保持 Fumadocs 的默认排版、圆角、间距和交互。接入产品样式时检查 Tailwind 通用刻度与全局选择器是否覆盖文档样式，按实际冲突隔离；产品样例保留自身语义 Token。页面标题由 DocsTitle 统一呈现，正文与页内目录避免重复同一个一级标题，原始 Markdown 保留完整内容。
+
+焦点外观遵循项目已确认的偏好。**BOAI 设计站按用户要求，全站关闭 focus outline 和 focus ring**，覆盖搜索、导航、按钮、Tabs、代码滚动区、图标卡片和独立 iframe 预览；这是默认视觉样式的明确例外。统一在设计站专用样式入口处理，不逐个重写 Fumadocs 组件，不修改共享 UI 包、产品主题的 `--ring` 或上游依赖。其他项目没有这项约定时保留原有焦点外观。
+
+关闭焦点框时保留正常边框、表面阴影、选中背景及原有键盘行为。不要用全局 `box-shadow: none`、移除 `tabIndex` 或自动 `blur()` 实现。iframe 是独立文档，需加载同一目录样式；嵌在业务应用内时将覆盖限定到设计站根节点及其浮层，避免影响业务页。实现与验收见 [焦点样式覆盖](references/react-tailwind.md#设计站的焦点样式覆盖)。
 
 代码示例标明语言。React 中的代码字符串使用官方 `DynamicCodeBlock`；构建期 Markdown 使用 Fumadocs 的高亮插件和 `fumadocs-ui/mdx` 默认组件映射。文件名或语言标题通过官方代码块属性传入；复制按钮、明暗配色和长行滚动交给代码块处理。验收时打开一个实际含代码的文档，检查高亮、复制结果和窄屏滚动。[代码块](https://www.fumadocs.dev/docs/ui/components/codeblock) · [动态代码块](https://www.fumadocs.dev/docs/ui/components/dynamic-codeblock)
 

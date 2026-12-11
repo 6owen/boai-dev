@@ -1,4 +1,5 @@
 <!--
+[OUTPUT]: 设计站 outline/ring 定向覆盖示例与明暗主题、正常阴影及键盘行为验收。
 [OUTPUT]: 单个 shadcn 条目、紧凑画廊、项目实际档位及原生面板一致性。
 [INPUT]: 项目主题作用域、Tailwind 映射与实际组件导出。
 [OUTPUT]: 默认 Fumadocs 文档组合、职责分类与依赖、真实预览、Token 与图标目录及 UTF-8 原文出口的接入方法。
@@ -94,6 +95,25 @@ import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock'
 MDX 从 `fumadocs-ui/mdx` 默认映射开始，保留原生表格、代码、链接和标题，按需增加官方 Cards、Accordions 等组件。项目 CSS 的 `@theme` 或全局规则可能覆盖 Fumadocs 的通用字号、圆角与阴影；核对计算样式，保留文档默认刻度，让真实样例使用自己的语义变量或独立文档作用域。
 
 使用 iframe 时，按内容实际高度更新外层容器，避免固定大高度；限制消息为当前源与目标窗口，拒绝非有限数值，并在卸载时移除监听。弹窗、菜单和浮层样例需要足够的可操作区域，不能因压缩高度裁掉内容。
+
+## 设计站的焦点样式覆盖
+
+仅在项目已确认关闭焦点框时采用；BOAI 已有此约定。先查站点自定义的 `:focus-visible` 和局部卡片规则、共享组件样式与 Fumadocs 的 ring 来源，删除重复的站点描边。在独立设计站的 CSS 入口中可集中覆盖：
+
+```css
+/* 仅用于设计站及其独立预览文档。 */
+:is(:focus, :focus-visible, :focus-within) {
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  --tw-inset-ring-shadow: 0 0 #0000 !important;
+}
+```
+
+这些 ring 变量对应 BOAI 当前 Tailwind 实现；在其他版本中先核对实际生成的 CSS。保留 `--tw-shadow` 和普通 `box-shadow`，避免消除 Dialog、Card、Button 本身的阴影。不修改产品 Token 或共享组件；同页嵌入业务应用时添加目录作用域，并覆盖实际 Portal 容器。独立 iframe 需主动导入该样式，父页面规则不能穿透文档。
+
+在明暗主题中实际聚焦搜索输入框、按钮、Tabs、代码滚动区、图标卡片及 iframe 表单，核对 outline 为 0、ring 透明，原有边框和阴影保持。检查容器的 `focus-within` / `:has(input:focus-visible)`，防止子输入框消除描边后父容器仍显示焦点框。用 Tab、方向键、Enter、Esc 验证导航、选择、激活及关闭后焦点恢复，并查看稳定状态截图。桌面产品未改动时使用后台浏览器验证设计站，无需启动整个 Electron 应用。
 
 ## 原始文档的编码与路由
 
