@@ -1,5 +1,5 @@
 <!--
-[INPUT]: `boai-code` plugin 的定位、skill 清单、设计系统约定与工程边界。
+[INPUT]: `boai-code` plugin 的定位、skill 清单、界面复用、目录导航约定与工程边界。
 [OUTPUT]: 面向人类的 `boai-code` plugin 总览说明。
 [POS]: 位于 /plugins/boai-code，作为代码工程 plugin 的入口文档。
 
@@ -22,5 +22,5 @@
 - `pnpm-monorepo`
 - `express-modular`
 - `starter-react`
-- [design-system-catalog](skills/design-system-catalog/SKILL.md) 用 Fumadocs 维护应用设计系统。
+- [design-system-catalog](skills/design-system-catalog/SKILL.md) 新增或调整界面时先查设计规范、组件索引和生产用例，复用已有组件。建设或更新设计目录时按 Fumadocs 指南组织两级菜单，一级分类默认为设计基础、基础组件、页面组件。
 - `tailwind-iconify`

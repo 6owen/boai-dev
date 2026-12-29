@@ -1,8 +1,7 @@
-# OUTPUT: 独立组件、紧凑总览、实际尺度与一致面板样式。
-# INPUT: Spacious Layout 默认组件、视觉概览、分层目录与 UTF-8 原文外链要求。
-# OUTPUT: 客户端中的名称、简介和调用提示。
-# POS: 技能的界面配置，变更时同步 Header 和本目录 .folder.md。
+# INPUT: 当前应用的界面需求与设计系统。
+# OUTPUT: 日常功能复用及目录维护的技能名称、简介与调用示例。
+# POS: 技能界面配置。变更时同步此 Header 和本目录 .folder.md。
 interface:
-  display_name: "项目设计系统目录"
-  short_description: "在新项目或已有前端集中管理设计 Token、组件预览、页面布局和图标"
-  default_prompt: "用 $design-system-catalog 和 Fumadocs Spacious Layout 默认组件完善项目设计目录：首页展示真实视觉样张，提供仅项目主题 CSS 变量的明暗表，每个 shadcn 组件独立登记，禁止合并 Badge 与 Separator 等不同组件；组合放页面组件。两类总览使用紧凑预览卡片，字体/rounded/shadow 展示实际尺寸档位；预览与源码保留相同原生 Tabs 面板样式，图标使用图形与标识的简洁卡片并支持整卡复制，顶部三个外链均在新标签页打开 DESIGN.md、llms.txt 和完整组件索引原文，同源也使用外链，不建站内规范或索引阅读页。"
+  display_name: "项目设计系统与组件复用"
+  short_description: "开发前端功能前查找并复用现有布局、组件与主题，维护 Fumadocs 设计目录"
+  default_prompt: "用 $design-system-catalog 查当前项目的设计规范和组件索引，核对实际用例后复用已有组件实现这次界面需求。"

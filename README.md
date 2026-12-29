@@ -1,5 +1,5 @@
 <!--
-[INPUT]: 仓库目录结构、插件元数据、外部依赖关系、设计系统约定、模块化品味自检与 AI 协作治理规则。
+[INPUT]: 仓库目录结构、插件元数据、外部依赖关系、界面开发、设计系统复用与目录导航约定、模块化品味自检与 AI 协作治理规则。
 [OUTPUT]: 仓库总览、强制同步协议、安装方式、插件结构与文档约束。
 [POS]: 位于仓库根目录，作为系统主控文档与全局法典。
 
@@ -150,7 +150,7 @@ pnpm release:local
 - `pnpm-monorepo`：初始化或迁移为 `pnpm` monorepo，建立 `apps/*`、`packages/*` 与 `apps/web` 默认前端应用目录。
 - `express-modular`：生成 Express + TypeScript 的模块化后端骨架，采用 `controller / service / model / routes` 结构。
 - `starter-react`：以 `6owen/starter-react` 为基线初始化新的 TanStack Start + Vite React 单应用，内置一条 init 命令，也可把现有单体前端收敛到同一套 `src/pages + route.tsx/index.tsx + services/stores/setups` 结构，并补充 `shadcn/ui` 设计系统初始化、分批装组件与 router 驱动的 `DesignSystem` 展示页约定；同时引用 vendored `react-best-practices` 作为 React 性能 companion。
-- [design-system-catalog](plugins/boai-code/skills/design-system-catalog/SKILL.md) 用 Fumadocs 展示项目实际的 Token、组件与图标，并维护 DESIGN.md。
+- [design-system-catalog](plugins/boai-code/skills/design-system-catalog/SKILL.md) 开发界面前查项目规范、共享组件与真实用例，按需维护 DESIGN.md 和 Fumadocs 目录。目录侧栏默认采用三个一级分类和两级菜单。
 - `tailwind-iconify`：接入 Tailwind CSS v4 + Iconify 图标工作流。
 
 ### `boai-design`
